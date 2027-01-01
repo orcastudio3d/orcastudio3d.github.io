@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrcaStudio 3D printing</title>
+<meta name="claude:search" content="Company website for OrcaStudio, a 3D printing studio in Austin, Texas. Visitors browse photo galleries of brain, heart, kidney and lung anatomy models, add a 3D file to see its size, compare materials and write a quote request. Clean silver, white and blue page with an orca logo and a large kidney model. Also known as a 3D printing service page, landing page or shop front.">
+<meta name="description" content="OrcaStudio makes 3D printed anatomy models, digital 3D files and custom designs. Based in Austin, Texas.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
+<style>
+:root{--ink:#15181a;--dim:#4a5358;--hot:#0b6fb3;--navy:#0a2a5c;--soft:#dbe1e4;--g:max(4vw,16px,calc((100vw - 1320px)/2))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#eceff1}
+body{color-scheme:light;margin:0;background:#eceff1;color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}p{max-width:62ch}
+h1,h2{font-weight:300;letter-spacing:-.05em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,58px);text-align:center;max-width:16em;margin:auto}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid #0b6fb3;outline-offset:3px}
+.pad{padding:clamp(48px,7vw,100px) var(--g)}
+.head{display:grid;gap:12px;margin-bottom:36px}
+.dim,.note{color:var(--dim)}.note{font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:2px solid var(--ink);border-radius:16px;background:none;color:var(--ink);font:600 15px Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#15181a14}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#fff}.btn.main:hover{background:#085a93}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+header{position:sticky;top:0;z-index:2;background:#fff;padding:10px var(--g);display:flex;align-items:center;gap:8px 28px}
+header b{font-size:22px;font-weight:600;margin-right:auto;display:flex;align-items:center;gap:10px}header img{display:block;height:44px;width:auto}
+nav{display:flex;gap:28px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{min-height:44px;padding:6px 18px}
+#model{display:block;width:100%;max-width:min(480px,54vh);min-width:min(300px,100%);height:auto;justify-self:center;margin-top:28px}
+.stage{background:linear-gradient(#fff,#cfd6da);padding:28px 0 40px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;padding:0 var(--g)}
+.show div{display:grid;gap:36px}.show p{color:var(--dim);margin-top:4px}
+.show div:last-child{text-align:right}
+.stage>.row{justify-content:center;padding:28px 16px 0}
+#start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 48px;align-items:center}
+#drop{background:#fff;border:2px dashed #7c888e;border-radius:28px;padding:28px;display:grid;gap:14px}
+#drop.over{border-color:var(--hot);background:#e6f3fb}
+#drop input{width:100%;font:15px Sora,system-ui,sans-serif;color:var(--dim)}
+#drop input::file-selector-button{min-height:48px;padding:8px 20px;margin-right:14px;border:0;border-radius:16px;background:var(--hot);color:#fff;font:600 15px Sora,system-ui,sans-serif;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cards li{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 40px -24px #4b5b6466;display:flex;flex-direction:column}
+.cards .big{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--soft)}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.thumbs button{padding:0;border:3px solid transparent;border-radius:12px;background:none;cursor:pointer;min-height:44px}
+.thumbs button[aria-pressed=true]{border-color:var(--hot)}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px}
+.cards .txt{padding:18px 24px 26px;display:grid;gap:10px;justify-items:start;grid-template-rows:auto 1fr;flex:1}
+.cards h3{font-size:26px;font-weight:400;letter-spacing:-.03em}
+#materials{background:var(--navy);color:#fff}#materials .note{color:#cbdcf2}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:18px 16px 18px 0;border-top:1px solid #6f8fc0;vertical-align:top}
+thead th{font-weight:400;color:#cbdcf2}tbody th{font-size:24px;font-weight:300}
+.steps li{border-radius:28px;background:#d3e9f6;padding:26px}.steps p{margin-top:8px}
+#faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 48px;background:#fff}
+details{border-bottom:1px solid #a3adb2}
+summary{padding:18px 0;font-size:18px;font-weight:600;cursor:pointer}
+details p{padding-bottom:22px;color:var(--dim)}
+#request{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:6px;align-content:start}
+.wide{grid-column:1/-1}
+form input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid #7c888e;border-radius:14px;background:#fff;color:var(--ink);font:16px/1.4 Sora,system-ui,sans-serif}
+.msg{background:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px}
+footer{background:linear-gradient(#fff,#cfd6da);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}footer img{width:100%;max-width:460px;height:auto;justify-self:center}footer p{margin-top:10px}#foot{font-weight:600;overflow-wrap:anywhere}
+footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;line-height:1.2}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}#request,#faq,#start{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:760px){footer{grid-template-columns:minmax(0,1fr)}footer img{max-width:300px;justify-self:start}.show{grid-template-columns:minmax(0,1fr)}#model{order:-1}.show div{gap:24px}.show div:last-child{text-align:left}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:block;border-top:1px solid #6f8fc0;padding:16px 0}tbody th,td{display:block;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";color:#cbdcf2}}
+@media(max-width:480px){header{gap:8px}header b{font-size:19px;gap:7px}header .btn{padding:6px 14px;white-space:nowrap}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b><img src="logo-mark.png" alt="" width="36" height="44">OrcaStudio</b><nav aria-label="Main"><a href="#services">Services</a><a href="#designs">Models</a><a href="#materials">Materials</a><a href="#faq">Questions</a></nav><a class="btn main" href="#request">Get a quote</a></header>
+<main>
+<section class="stage">
+<h1>3D printing and custom design in Austin</h1>
+<div class="show" id="services">
+<div><section><h3>Digital files</h3><p>Buy the design and print it on your own machine, in the size and color you like.</p></section><section><h3>Finished prints</h3><p>No printer? Pick a design or send your own file, and we print it for you.</p></section></div>
+<img id="model" src="hero.webp" width="929" height="932" alt="3D printed kidney model with one whole kidney, one cut open, and the main blood vessels on a black base">
+<div><section><h3>Custom design</h3><p>Bring a sketch, a photo or an idea. We turn it into a 3D model made for you.</p></section></div>
+</div>
+<p class="row" style="max-width:none"><a class="btn main" href="#designs">See our models</a><a class="btn" href="#request" id="idea">I have an idea</a></p>
+</section>
+
+<section class="pad" id="designs">
+<div class="head"><h2>Anatomy models</h2><p class="dim">Choose a small picture to see another view. Ask us about a finished print or the digital file.</p></div>
+<ul class="cards" id="items"></ul>
+</section>
+
+<section class="pad" id="start" style="padding-top:0">
+<div class="head" style="margin:0"><h2>Have a 3D file already?</h2><p class="dim">Choose it here and we'll add its name to your quote request. For STL and OBJ files, we fill in the size too.</p></div>
+<div id="drop"><h3><label for="file">Your 3D file</label></h3><input id="file" type="file" accept=".stl,.obj,.3mf,.step,.stp"><p class="note" id="info" role="status">Choose a file or drop it here. The file stays on your device.</p><p><a class="btn main" href="#request">Continue to quote</a></p></div>
+</section>
+
+<section class="pad" id="materials">
+<div class="head"><h2>Which material suits your part?</h2><p class="note">We print with these three materials. Not sure which to choose? Tell us how you'll use the part.</p></div>
+<table><thead><tr><th scope="col">Material</th><th scope="col">Good for</th><th scope="col">Feels like</th><th scope="col">Keep in mind</th></tr></thead><tbody>
+<tr><th scope="row">PLA</th><td data-l="Good for">Display models, figures, decor</td><td data-l="Feels like">Hard and crisp</td><td data-l="Keep in mind">Softens in a hot car</td></tr>
+<tr><th scope="row">PETG</th><td data-l="Good for">Brackets, holders, everyday parts</td><td data-l="Feels like">Tough, slightly glossy</td><td data-l="Keep in mind">Scratches more easily than PLA</td></tr>
+<tr><th scope="row">TPU</th><td data-l="Good for">Grips, bumpers, phone cases</td><td data-l="Feels like">Flexible, like rubber</td><td data-l="Keep in mind">Fine detail is harder to print</td></tr>
+</tbody></table>
+</section>
+
+<section class="pad" id="process">
+<div class="head"><h2>From idea to finished part</h2></div>
+<ol class="steps">
+<li><h3>Tell us the idea</h3><p>Send a file, or say what it is and how big.</p></li>
+<li><h3>Agree on the details</h3><p>We settle the design and price before work starts.</p></li>
+<li><h3>Review the model</h3><p>For custom work, see the 3D model and ask for changes.</p></li>
+<li><h3>Get it your way</h3><p>Take the digital file, or have the print shipped or ready for pickup in Austin.</p></li>
+</ol>
+</section>
+
+<section class="pad" id="faq"><h2>Common questions</h2><div>
+<details open><summary>How much does a print cost?</summary><p>It depends on the size, the material, the quantity and how long the print takes. We agree on the price with you before starting.</p></details>
+<details><summary>How do I get my finished print?</summary><p>We can ship it to you, or you can pick it up in Austin. For shipping, include your city and ZIP code so we can work out the cost. We'll confirm it with you before you order.</p></details>
+<details><summary>I don't have a 3D file. Can you still help?</summary><p>Yes. Describe the idea in the form below. A sketch, a photo and rough measurements all help.</p></details>
+<details><summary>Which kind of file should I send?</summary><p>STL, OBJ, 3MF and STEP are the usual 3D formats. If you have something else, mention it in your message.</p></details>
+<details><summary>Should I buy the file or the print?</summary><p>Choose the file if you have a 3D printer and want to make it yourself. Choose the print if you'd like the finished piece.</p></details>
+</div></section>
+
+<section class="pad" id="request">
+<div><div class="head"><h2>Request a quote</h2><p class="dim">Fill this in and your message is written for you.</p></div>
+<form id="f">
+<label>Your name<input id="who" autocomplete="name"></label>
+<label>I'd like<select id="kind"><option>A custom design</option><option>A digital file</option><option>A finished print</option><option>A file and a print</option></select></label>
+<label class="wide">What is it?<textarea id="what" rows="4" placeholder="A wall hook shaped like a whale tail"></textarea></label>
+<label>Material<select id="mat"><option>Not sure yet</option><option>PLA</option><option>PETG</option><option>TPU</option></select></label>
+<label>How many<input id="qty" type="number" min="1" value="1"></label>
+<label>Approximate size<input id="size" placeholder="4 inches tall"></label>
+<label>Shipping or pickup<select id="get"><option>Not sure yet</option><option>Ship it to me</option><option>Pick up in Austin</option></select></label>
+<label class="wide" id="zipbox" hidden>City and ZIP code<input id="zip" autocomplete="off" placeholder="Dallas, 75201"></label>
+</form>
+</div>
+<div class="msg"><h3>Your message</h3><p id="out"></p><div class="row"><button class="btn main" id="copy" type="button">Copy message</button><a class="btn" id="mail" hidden>Open in email</a></div><p id="where" role="status"></p></div>
+</section>
+</main>
+<footer class="pad"><img src="logo-color.webp" alt="OrcaStudio logo: an orca leaping over a blue wave" width="765" height="654"><div><b>OrcaStudio</b><p>3D files, prints and custom design<br>Austin, Texas</p><p id="foot"></p></div></footer>
+
+<script>
+{
+// ---- CHANGE YOUR DETAILS HERE ----
+const EMAIL = 'orcastudio3d@gmail.com';
+// Each model: name, description, photo name, number of photos, and whether the pictures are computer images
+const DESIGNS = [
+  ['Kidneys', 'One whole kidney and one cut open, with the vena cava and aorta between them. The parts are labeled on the base.', 'kidneys', 4, false],
+  ['Heart', 'Cut open to show the chambers and valves inside. Shown with and without its stand.', 'heart', 6, true],
+  ['Brain', 'Half a brain, with the folds on the outside and the inner structures on the cut side. Mounted on a base.', 'brain', 3, true],
+  ['Lungs', 'Both lungs with the windpipe and voice box cartilage on a stand. The last picture shows the separate parts.', 'lungs', 6, true]
+];
+// ---- END OF YOUR DETAILS ----
+const $ = i => document.getElementById(i);
+
+/* ---------- quote request ---------- */
+let fileName = '', fileSize = '';
+const clearSize = () => { if (fileSize && $('size').value === fileSize) $('size').value = ''; fileSize = ''; };
+$('items').innerHTML = DESIGNS.map(([n, d, f, c, r], i) => `<li><img class="big" src="photos/${f}-1.webp" width="900" height="900" alt="${n} model, view 1"${i > 1 ? ' loading="lazy"' : ''}><div class="thumbs" role="group" aria-label="${n} pictures">${Array.from({length: c}, (_, v) => `<button type="button" data-v="${v + 1}" aria-pressed="${!v}" aria-label="${n}, view ${v + 1}"><img src="photos/${f}-${v + 1}-small.webp" width="150" height="150" alt=""></button>`).join('')}</div><div class="txt"><h3>${n}</h3><p class="dim">${d}</p>${r ? '<p class="note">Computer images. The finished print may look different.</p>' : ''}<button class="btn" type="button" data-i="${i}" aria-label="Ask for a price: ${n}">Ask for a price</button></div></li>`).join('');
+const text = () => ['Hello OrcaStudio,', '', "I'd like: " + $('kind').value.toLowerCase(),
+  'What it is: ' + ($('what').value.trim() || (fileName ? 'see my 3D file' : '(describe it in the form)')),
+  fileName ? 'My 3D file (I will attach it): ' + fileName : null,
+  $('size').value.trim() ? 'Size: ' + $('size').value.trim() : null,
+  'Material: ' + $('mat').value.replace('Not', 'not'), 'Quantity: ' + ($('qty').value || 1),
+  $('kind').value === 'A digital file' ? null : 'Delivery: ' + $('get').value.replace('Not', 'not').replace('Ship it to me', 'ship it to ' + ($('zip').value.trim() || 'me')).replace('Pick', 'pick'), '',
+  $('who').value.trim() ? 'Thank you,\n' + $('who').value.trim() : 'Thank you'].filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
+const contact = EMAIL ? 'Email it to ' + EMAIL + (' and attach your 3D file if you have one.') : 'Our contact address will be added here soon.';
+const draw = () => {
+  const file = $('kind').value === 'A digital file';
+  $('get').closest('label').hidden = file;
+  $('zipbox').hidden = file || $('get').value !== 'Ship it to me';
+  $('out').textContent = text();
+  if (EMAIL) { $('mail').hidden = false; $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quote request for OrcaStudio')}&body=${encodeURIComponent(text())}`; }
+};
+const changed = id => $(id).dispatchEvent(new Event('input', {bubbles: true}));
+// Reads an STL or OBJ file in the browser and returns its width, depth and height
+const measure = (buf, ext) => {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  const add = p => p.forEach((v, k) => { if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; });
+  const d = new DataView(buf), n = ext === 'stl' && buf.byteLength >= 84 ? d.getUint32(80, true) : 0;
+  if (n && buf.byteLength === 84 + n * 50) {
+    for (let i = 0; i < n; i++) for (let v = 0; v < 3; v++) { const o = 84 + i * 50 + 12 + v * 12; add([d.getFloat32(o, true), d.getFloat32(o + 4, true), d.getFloat32(o + 8, true)]); }
+  } else {
+    const re = ext === 'stl' ? /^\s*vertex\s+(\S+)\s+(\S+)\s+(\S+)/gm : /^v\s+(\S+)\s+(\S+)\s+(\S+)/gm;
+    for (const m of new TextDecoder().decode(buf).matchAll(re)) add([+m[1], +m[2], +m[3]]);
+  }
+  const s = hi.map((v, k) => v - lo[k]);
+  return s.every(Number.isFinite) ? s.map(v => +v.toFixed(1)) : null;
+};
+const take = async f => {
+  if (!f) return;
+  const ext = f.name.split('.').pop().toLowerCase();
+  if (!['stl', 'obj', '3mf', 'step', 'stp'].includes(ext)) { $('info').textContent = 'That is not a 3D file we recognize. Try STL, OBJ, 3MF or STEP.'; return; }
+  fileName = f.name;
+  let s = null;
+  if (ext === 'stl' || ext === 'obj') { try { s = measure(await f.arrayBuffer(), ext); } catch {} }
+  clearSize();
+  if (s) $('size').value = fileSize = s.join(' x ') + ' mm';
+  $('info').textContent = f.name + (s ? ` measures ${s.join(' x ')} mm, if it was drawn in millimeters.` : ' is noted. We could not read its size here, so please type it in the form.') + ' Attach the file when you send your message.';
+  $('kind').value = 'A finished print';
+  changed('kind'); changed('size');
+};
+$('file').addEventListener('change', e => take(e.target.files[0]));
+for (const t of ['dragover', 'dragleave', 'drop']) $('drop').addEventListener(t, e => {
+  e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover');
+  if (t === 'drop') take(e.dataTransfer.files[0]);
+});
+$('idea').addEventListener('click', () => { $('kind').value = 'A custom design'; changed('kind'); });
+$('where').textContent = contact;
+$('foot').textContent = EMAIL || 'Contact address coming soon';
+$('f').addEventListener('input', draw);
+$('f').addEventListener('submit', e => e.preventDefault());
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v) {
+    const li = b.closest('li'), big = li.querySelector('.big');
+    big.src = b.querySelector('img').getAttribute('src').replace('-small', ''); big.alt = b.getAttribute('aria-label');
+    li.querySelectorAll('.thumbs button').forEach(t => t.setAttribute('aria-pressed', t === b));
+    return;
+  }
+  if (fileName) { clearSize(); fileName = ''; $('file').value = ''; $('info').textContent = 'Choose a file or drop it here.'; }
+  $('what').value = DESIGNS[b.dataset.i][0] + ' model'; $('kind').value = 'A finished print';
+  changed('what'); changed('kind');
+  $('request').scrollIntoView(); $('kind').focus({preventScroll: true});
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(text()); $('where').textContent = 'Message copied. ' + contact; }
+  catch { $('where').textContent = 'Copying was blocked. Select the message above and copy it by hand.'; }
+});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
