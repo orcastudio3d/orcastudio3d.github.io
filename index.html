@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrcaStudio 3D printing</title>
-<meta name="claude:search" content="Company website for OrcaStudio, a 3D printing studio in Austin, Texas. Visitors browse photo galleries of brain, heart, kidney and lung anatomy models, add a 3D file to see its size, compare materials and write a quote request. Clean silver, white and blue page with an orca logo and a large kidney model. Also known as a 3D printing service page, landing page or shop front.">
+<meta name="claude:search" content="Company website for OrcaStudio, a 3D printing studio in Austin, Texas. Visitors browse photo galleries of brain, heart, kidney and lung anatomy models, add a 3D file to see its size, compare materials and write a quote request. Clean silver, white and blue page with an orca logo, a large kidney model and an animated swimming orca. Also known as a 3D printing service page, landing page or shop front.">
 <meta name="description" content="OrcaStudio makes 3D printed anatomy models, digital 3D files and custom designs. Based in Austin, Texas.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
@@ -75,14 +75,15 @@ form input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1
 footer{background:linear-gradient(#fff,#cfd6da);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}footer img{width:100%;max-width:460px;height:auto;justify-self:center}footer p{margin-top:10px}#foot{font-weight:600;overflow-wrap:anywhere}
 footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;line-height:1.2}
 /* Moving background behind the models */
-#designs{position:relative;isolation:isolate;background:linear-gradient(#eceff1,#d5ecf8 30%,#d5ecf8 80%,#eceff1)}
+#designs{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:linear-gradient(#eceff1,#d5ecf8 30%,#d5ecf8 80%,#eceff1)}
 #designs .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #designs .bg canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%}
 #designs .head{max-width:620px;position:relative}
 #designs .head::before{content:"";position:absolute;inset:-24px -60px;z-index:-1;background:radial-gradient(closest-side,#e9eff3 62%,#e9eff300)}
 #designs .cards{gap:44px}
 #motion{min-height:44px;padding:6px 16px;font-size:14px}
-@media(max-width:760px){#designs{padding-top:150px}#designs .cards{gap:32px}}
+@media(max-width:900px){#designs{padding-top:196px}}
+@media(max-width:760px){#designs .cards{gap:32px}}
 /* Buttons: glass and light, with a glow on hover, touch and keyboard focus */
 .btn{position:relative;overflow:hidden;border:1px solid #0b6fb3;border-radius:99px;background:linear-gradient(#ffffffd9,#d9eefa99);color:#0a2a5c;letter-spacing:.01em;box-shadow:inset 0 1px 0 #fff,0 2px 8px #0a2a5c1f;transition:box-shadow .25s,transform .25s,border-color .25s,background-color .25s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
@@ -275,11 +276,48 @@ $('copy').addEventListener('click', async () => {
 });
 draw();
 
-/* ---------- moving background: print-layer waves and a DNA strand ---------- */
+/* ---------- moving background: print-layer waves and a swimming orca ---------- */
 const flow = $('flow'), area = $('designs'), pen = flow.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 let time = 4, before = 0, seen = false, paused = calm.matches, frame = 0;
 const glow = document.createElement('canvas'); glow.width = glow.height = 48;
 { const g = glow.getContext('2d'), c = g.createRadialGradient(24, 24, 0, 24, 24, 24); c.addColorStop(0, '#fff'); c.addColorStop(.18, '#5fd0fa'); c.addColorStop(.45, '#19b5ee66'); c.addColorStop(1, '#19b5ee00'); g.fillStyle = c; g.fillRect(0, 0, 48, 48); }
+// The orca: every part is a stack of rings, like printed layers. Nose points left.
+const TAU = Math.PI * 2, loft = (n, m, f) => Array.from({length: n + 1}, (_, i) => Array.from({length: m}, (_, j) => f(i / n, j / m * TAU)));
+const spine = [[-1.6, -.05, .02, .02], [-1.5, -.04, .16, .14], [-1.3, 0, .28, .26], [-1, .03, .37, .34], [-.6, .04, .43, .4], [-.2, .03, .43, .4], [.2, .02, .37, .33], [.6, .02, .27, .23], [1, .04, .17, .13], [1.3, .07, .1, .07], [1.52, .09, .04, .05]];
+const along = t => { const u = t * 10, i = Math.min(9, Math.floor(u)), f = u - i, g = k => spine[Math.max(0, Math.min(10, k))];
+  return [0, 1, 2, 3].map(k => { const a = g(i - 1)[k], b = g(i)[k], c = g(i + 1)[k], d = g(i + 2)[k]; return b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a))); }); };
+const fin = (n, f) => loft(n, 10, (t, a) => { const [x, y, z, c, h, up] = f(t); return up ? [x + c * Math.cos(a), y, z + h * Math.sin(a)] : [x + c * Math.cos(a), y + h * Math.sin(a), z]; });
+// The first 10 points of each body ring follow the edge of the white belly
+const ORCA = [loft(46, 30, (t, a) => { const [x, c, ry, rz] = along(t), j = Math.round(a / TAU * 30), edge = -.17 + Math.max(0, x) * .1 - Math.max(0, x - .1) ** 2 * .42;
+  const e = Math.asin(Math.max(-1, Math.min(1, (edge - c) / ry))), v = j < 10 ? Math.PI - e + (Math.PI + 2 * e) * j / 10 : e + (Math.PI - 2 * e) * (j - 10) / 20; return [x, c + ry * Math.sin(v), rz * Math.cos(v)]; }),
+  fin(12, t => [.02 + .42 * t ** 1.4, .34 + .78 * t, 0, .29 * (1 - t) ** .75 + .012, .055 * (1 - t) + .006, 1]),
+  ...[1, -1].map(s => fin(9, t => [1.42 + .34 * t ** 1.3, .09, s * t * .72, .19 * (1 - t) ** .6 + .015, .03 * (1 - t) + .006])),
+  ...[1, -1].map(s => fin(9, t => [-.72 + .34 * t, -.2 - .5 * t, s * (.37 + .32 * t), .17 * Math.sqrt(1 - t * t * .97), .03]))];
+const spot = (x0, y0, a, b, tilt) => Array.from({length: 28}, (_, i) => { const v = i / 28 * TAU, x = x0 + a * Math.cos(v), y = y0 + b * Math.sin(v) + a * Math.cos(v) * tilt;
+  let t = .5; for (let k = 0, h = .25; k < 12; k++, h /= 2) t += along(t)[0] < x ? h : -h; const [, c, ry, rz] = along(t); return [x, y, rz * 1.01 * Math.sqrt(Math.max(0, 1 - ((y - c) / ry) ** 2))]; });
+const SPOTS = [[spot(-1.08, .16, .19, .07, .2), '#f7fbfd'], [spot(.4, .2, .2, .055, -.16), '#8fa3b0']];
+const orca = (ox, oy, k) => {
+  const yaw = -.4 + .22 * Math.sin(time * .45), cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(.14), st = Math.sin(.14), faces = [];
+  const place = p => { const x = p[0] - .1, bend = ((p[0] + 1.6) / 3.1) ** 2 * .2 * Math.sin(time * 3 - p[0] * 1.2) + .03 * Math.sin(time * 3 + 1), py = p[1] + bend, a = x * cy + p[2] * sy, b = -x * sy + p[2] * cy, y = py * ct - b * st, z = py * st + b * ct, f = 6 / (6 - z); return [ox + a * k * f, oy - y * k * f, z, a, y]; };
+  ORCA.forEach((part, n) => { const g = part.map(q => q.map(place)), m = g[0].length;
+    for (let i = 1; i < g.length; i++) for (let j = 0; j < m; j++) {
+      const a = g[i - 1][j], b = g[i - 1][(j + 1) % m], c = g[i][(j + 1) % m], d = g[i][j];
+      const u0 = c[3] - a[3], u1 = c[4] - a[4], u2 = c[2] - a[2], v0 = d[3] - b[3], v1 = d[4] - b[4], v2 = d[2] - b[2];
+      const nx = u1 * v2 - u2 * v1, ny = u2 * v0 - u0 * v2, nz = u0 * v1 - u1 * v0; if (!n && nz > 0) continue;
+      const l = (nz < 0 ? -1 : 1) / (Math.hypot(nx, ny, nz) || 1), lit = Math.max(0, (nx * -.45 + ny * .65 + nz * .6) * l), t = !n && j < 10 ? 1 : 0, e = n || i % 2 ? 0 : 7;
+      const q = (dark, light) => Math.round(dark + (light - dark) * t - e * (1 - t));
+      faces.push([a[2] + b[2] + c[2] + d[2], a, b, c, d, `rgb(${q(10 + lit * 34, 200 + lit * 90)},${q(13 + lit * 48, 218 + lit * 70)},${q(18 + lit * 62, 232 + lit * 50)})`]);
+    } });
+  faces.sort((p, q) => p[0] - q[0]); pen.globalAlpha = 1; pen.lineWidth = .7; pen.lineJoin = 'round';
+  for (const [, a, b, c, d, f] of faces) { pen.fillStyle = pen.strokeStyle = f; pen.beginPath(); pen.moveTo(a[0], a[1]); pen.lineTo(b[0], b[1]); pen.lineTo(c[0], c[1]); pen.lineTo(d[0], d[1]); pen.closePath(); pen.fill(); pen.stroke(); }
+  for (const [edge, color] of SPOTS) { pen.fillStyle = color; pen.beginPath(); edge.map(place).forEach(q => pen.lineTo(q[0], q[1])); pen.fill(); }
+  const [ex, ey] = place([-1.3, .02, .262]); pen.fillStyle = '#fff'; pen.beginPath(); pen.arc(ex, ey, k * .016, 0, TAU); pen.fill();
+};
+const bubbles = (ox, oy, k) => {
+  pen.lineWidth = 1.3; pen.strokeStyle = '#0b8fd0'; pen.fillStyle = '#ffffff';
+  for (let i = 0; i < 16; i++) { const t = (time * (.16 + i % 4 * .03) + i * .381) % 1, x = ox + k * (-1 + i % 5 * .28 + t * 2.1) + Math.sin(time * 2 + i) * 4, y = oy - k * (.25 + t * 1.05) + i % 3 * 9, z = (1.6 + i % 4 * 1.1) * (k > 80 ? 1.3 : .9);
+    pen.beginPath(); pen.arc(x, y, z, 0, TAU); pen.globalAlpha = .45 * Math.sin(t * Math.PI); pen.fill(); pen.globalAlpha = .85 * Math.sin(t * Math.PI); pen.stroke(); }
+};
 const paintFlow = () => {
   const w = flow.clientWidth, h = flow.clientHeight, q = Math.min(1.5, devicePixelRatio || 1); if (!w || !h) return;
   const W = Math.round(w * q), H = Math.round(h * q); if (flow.width !== W || flow.height !== H) { flow.width = W; flow.height = H; }
@@ -290,12 +328,10 @@ const paintFlow = () => {
   for (let i = 0; i < 20; i++) { pen.globalAlpha = .2 + .16 * Math.sin(i * .9 + time * .4); pen.beginPath(); for (let x = -20; x <= w + 20; x += 20) pen.lineTo(x, wave(i, x)); pen.stroke(); }
   pen.globalAlpha = .9;
   for (let i = 0; i < 20; i++) { const x = (i * 397 + time * (38 + i % 5 * 13)) % (w + 80) - 40, z = 16 + i % 3 * 7; pen.drawImage(glow, x - z / 2, wave(i, x) - z / 2, z, z); }
-  const narrow = w <= 760, top = area.getBoundingClientRect().top - flow.getBoundingClientRect().top, cy = top + (narrow ? 84 : 205), R = narrow ? 40 : 84, from = narrow ? -20 : Math.max(w * .56, 700), gap = narrow ? 13 : 19;
-  if (cy + R > 0) for (let x = from, k = 0; x < w + 20; x += gap, k++) {
-    const a = k * .36 + time * .9, y = Math.sin(a) * R, d = Math.cos(a), lift = Math.sin(x * .006 + time * .4) * 10, fade = narrow ? 1 : Math.min(1, (x - from) / 120 + .1);
-    pen.globalAlpha = .45 * fade; pen.strokeStyle = '#0b6fb3'; pen.lineWidth = 1.6; pen.beginPath(); pen.moveTo(x, cy + lift + y); pen.lineTo(x, cy + lift - y); pen.stroke();
-    for (const [o, e, c] of [[y, d, '#0b6fb3'], [-y, -d, '#12a5dd']]) { pen.globalAlpha = (.55 + .45 * (e + 1) / 2) * fade; pen.fillStyle = c; pen.beginPath(); pen.arc(x, cy + lift + o, (narrow ? 2.4 : 4) + e * (narrow ? 1 : 1.9), 0, 7); pen.fill(); }
-  }
+  const narrow = w <= 900, top = area.getBoundingClientRect().top - flow.getBoundingClientRect().top, room = narrow ? w : w - 700;
+  const size = narrow ? Math.min(w / 4.7, 62) : Math.min(room / 4, 128), sway = narrow ? Math.max(0, (w - size * 3.9) / 2) : Math.max(0, (room - size * 3.7) / 2);
+  const ox = (narrow ? w / 2 : 700 + room / 2) + Math.sin(time * .35) * sway * .9, oy = top + (narrow ? 112 : 205) + Math.sin(time * .8) * (narrow ? 5 : 10);
+  if (oy + size * 1.4 > 0) { bubbles(ox, oy, size); orca(ox, oy, size); }
   pen.globalAlpha = 1;
 };
 const tick = t => { frame = 0; time += Math.min(.05, (t - before) / 1000); before = t; paintFlow(); wake(); };
