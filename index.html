@@ -74,6 +74,15 @@ form input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1
 #out{white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px}
 footer{background:linear-gradient(#fff,#cfd6da);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}footer img{width:100%;max-width:460px;height:auto;justify-self:center}footer p{margin-top:10px}#foot{font-weight:600;overflow-wrap:anywhere}
 footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;line-height:1.2}
+/* Moving background behind the models */
+#designs{position:relative;isolation:isolate;background:linear-gradient(#eceff1,#d5ecf8 30%,#d5ecf8 80%,#eceff1)}
+#designs .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#designs .bg canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%}
+#designs .head{max-width:620px;position:relative}
+#designs .head::before{content:"";position:absolute;inset:-24px -60px;z-index:-1;background:radial-gradient(closest-side,#e9eff3 62%,#e9eff300)}
+#designs .cards{gap:44px}
+#motion{min-height:44px;padding:6px 16px;font-size:14px}
+@media(max-width:760px){#designs{padding-top:150px}#designs .cards{gap:32px}}
 /* Buttons: glass and light, with a glow on hover, touch and keyboard focus */
 .btn{position:relative;overflow:hidden;border:1px solid #0b6fb3;border-radius:99px;background:linear-gradient(#ffffffd9,#d9eefa99);color:#0a2a5c;letter-spacing:.01em;box-shadow:inset 0 1px 0 #fff,0 2px 8px #0a2a5c1f;transition:box-shadow .25s,transform .25s,border-color .25s,background-color .25s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
@@ -116,7 +125,8 @@ footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;li
 </section>
 
 <section class="pad" id="designs">
-<div class="head"><h2>Anatomy models</h2><p class="dim">Choose a small picture to see another view. Ask us about a finished print or the digital file.</p><p><a class="more" href="https://www.instagram.com/orca.3dstudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>See more on Instagram</a></p></div>
+<div class="bg" aria-hidden="true"><canvas id="flow"></canvas></div>
+<div class="head"><h2>Anatomy models</h2><p class="dim">Choose a small picture to see another view. Ask us about a finished print or the digital file.</p><p><a class="more" href="https://www.instagram.com/orca.3dstudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>See more on Instagram</a></p><p><button class="btn" id="motion" type="button">Pause background</button></p></div>
 <ul class="cards" id="items"></ul>
 </section>
 
@@ -264,6 +274,37 @@ $('copy').addEventListener('click', async () => {
   catch { $('where').textContent = 'Copying was blocked. Select the message above and copy it by hand.'; }
 });
 draw();
+
+/* ---------- moving background: print-layer waves and a DNA strand ---------- */
+const flow = $('flow'), area = $('designs'), pen = flow.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+let time = 4, before = 0, seen = false, paused = calm.matches, frame = 0;
+const glow = document.createElement('canvas'); glow.width = glow.height = 48;
+{ const g = glow.getContext('2d'), c = g.createRadialGradient(24, 24, 0, 24, 24, 24); c.addColorStop(0, '#fff'); c.addColorStop(.18, '#5fd0fa'); c.addColorStop(.45, '#19b5ee66'); c.addColorStop(1, '#19b5ee00'); g.fillStyle = c; g.fillRect(0, 0, 48, 48); }
+const paintFlow = () => {
+  const w = flow.clientWidth, h = flow.clientHeight, q = Math.min(1.5, devicePixelRatio || 1); if (!w || !h) return;
+  const W = Math.round(w * q), H = Math.round(h * q); if (flow.width !== W || flow.height !== H) { flow.width = W; flow.height = H; }
+  pen.setTransform(q, 0, 0, q, 0, 0); pen.clearRect(0, 0, w, h);
+  const wave = (i, x) => h * (i + .5) / 20 + Math.sin(x * .0042 + time * .5 + i * .33) * 34 + Math.sin(x * .0095 - time * .34 + i * .21) * 15;
+  const tint = pen.createLinearGradient(0, 0, w, 0); tint.addColorStop(0, '#0b6fb3'); tint.addColorStop(.5, '#19b5ee'); tint.addColorStop(1, '#0a2a5c');
+  pen.strokeStyle = tint; pen.lineWidth = 1.3;
+  for (let i = 0; i < 20; i++) { pen.globalAlpha = .2 + .16 * Math.sin(i * .9 + time * .4); pen.beginPath(); for (let x = -20; x <= w + 20; x += 20) pen.lineTo(x, wave(i, x)); pen.stroke(); }
+  pen.globalAlpha = .9;
+  for (let i = 0; i < 20; i++) { const x = (i * 397 + time * (38 + i % 5 * 13)) % (w + 80) - 40, z = 16 + i % 3 * 7; pen.drawImage(glow, x - z / 2, wave(i, x) - z / 2, z, z); }
+  const narrow = w <= 760, top = area.getBoundingClientRect().top - flow.getBoundingClientRect().top, cy = top + (narrow ? 84 : 205), R = narrow ? 40 : 84, from = narrow ? -20 : Math.max(w * .56, 700), gap = narrow ? 13 : 19;
+  if (cy + R > 0) for (let x = from, k = 0; x < w + 20; x += gap, k++) {
+    const a = k * .36 + time * .9, y = Math.sin(a) * R, d = Math.cos(a), lift = Math.sin(x * .006 + time * .4) * 10, fade = narrow ? 1 : Math.min(1, (x - from) / 120 + .1);
+    pen.globalAlpha = .45 * fade; pen.strokeStyle = '#0b6fb3'; pen.lineWidth = 1.6; pen.beginPath(); pen.moveTo(x, cy + lift + y); pen.lineTo(x, cy + lift - y); pen.stroke();
+    for (const [o, e, c] of [[y, d, '#0b6fb3'], [-y, -d, '#12a5dd']]) { pen.globalAlpha = (.55 + .45 * (e + 1) / 2) * fade; pen.fillStyle = c; pen.beginPath(); pen.arc(x, cy + lift + o, (narrow ? 2.4 : 4) + e * (narrow ? 1 : 1.9), 0, 7); pen.fill(); }
+  }
+  pen.globalAlpha = 1;
+};
+const tick = t => { frame = 0; time += Math.min(.05, (t - before) / 1000); before = t; paintFlow(); wake(); };
+const wake = () => { if (seen && !paused && !frame) frame = requestAnimationFrame(tick); };
+const label = () => { $('motion').textContent = paused ? 'Play background' : 'Pause background'; };
+new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; paintFlow(); wake(); }).observe(area);
+$('motion').addEventListener('click', () => { paused = !paused; label(); wake(); });
+for (const e of ['scroll', 'resize']) addEventListener(e, () => { if (seen && paused) paintFlow(); }, {passive: true});
+label(); paintFlow();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
