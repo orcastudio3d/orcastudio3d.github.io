@@ -54,6 +54,8 @@ header .btn{min-height:44px;padding:6px 18px}
 .thumbs img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px}
 .cards .txt{padding:18px 24px 26px;display:grid;gap:10px;justify-items:start;grid-template-rows:auto 1fr;flex:1}
 .cards h3{font-size:26px;font-weight:400;letter-spacing:-.03em}
+#patreon{background:var(--hot);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}#patreon div{display:grid;gap:12px;flex:1 1 320px}#patreon .btn{background:#fff;border-color:#fff;color:var(--navy)}#patreon .btn:hover{background:#dcedf8}#patreon :focus-visible{outline-color:#fff}
+.more{display:inline-flex;align-items:center;min-height:44px;color:#085a93;font-weight:600;text-underline-offset:4px}
 #materials{background:var(--navy);color:#fff}#materials .note{color:#cbdcf2}
 table{width:100%;border-collapse:collapse;text-align:left}
 th,td{padding:18px 16px 18px 0;border-top:1px solid #6f8fc0;vertical-align:top}
@@ -86,7 +88,7 @@ footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;li
 <section class="stage">
 <h1>3D printing and custom design in Austin</h1>
 <div class="show" id="services">
-<div><section><h3>Digital files</h3><p>Buy the design and print it on your own machine, in the size and color you like.</p></section><section><h3>Finished prints</h3><p>No printer? Pick a design or send your own file, and we print it for you.</p></section></div>
+<div><section><h3>Digital files</h3><p>Buy the design and print it on your own machine, in the size and color you like.</p><a class="more" href="https://www.patreon.com/c/Orca3DPrint" target="_blank" rel="noopener">See our Patreon</a></section><section><h3>Finished prints</h3><p>No printer? Pick a design or send your own file, and we print it for you.</p></section></div>
 <img id="model" src="hero.webp" width="929" height="932" alt="3D printed kidney model with one whole kidney, one cut open, and the main blood vessels on a black base">
 <div><section><h3>Custom design</h3><p>Bring a sketch, a photo or an idea. We turn it into a 3D model made for you.</p></section></div>
 </div>
@@ -98,7 +100,12 @@ footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;li
 <ul class="cards" id="items"></ul>
 </section>
 
-<section class="pad" id="start" style="padding-top:0">
+<section class="pad" id="patreon">
+<div><h2>Have your own 3D printer?</h2><p>Visit OrcaStudio on Patreon to see our 3D files and membership options.</p></div>
+<a class="btn" href="https://www.patreon.com/c/Orca3DPrint" target="_blank" rel="noopener">Visit our Patreon</a>
+</section>
+
+<section class="pad" id="start">
 <div class="head" style="margin:0"><h2>Have a 3D file already?</h2><p class="dim">Choose it here and we'll add its name to your quote request. For STL and OBJ files, we fill in the size too.</p></div>
 <div id="drop"><h3><label for="file">Your 3D file</label></h3><input id="file" type="file" accept=".stl,.obj,.3mf,.step,.stp"><p class="note" id="info" role="status">Choose a file or drop it here. The file stays on your device.</p><p><a class="btn main" href="#request">Continue to quote</a></p></div>
 </section>
@@ -146,7 +153,7 @@ footer b{font-size:clamp(40px,5vw,60px);font-weight:300;letter-spacing:-.05em;li
 <div class="msg"><h3>Your message</h3><p id="out"></p><div class="row"><button class="btn main" id="copy" type="button">Copy message</button><a class="btn" id="mail" hidden>Open in email</a></div><p id="where" role="status"></p></div>
 </section>
 </main>
-<footer class="pad"><img src="logo-color.webp" alt="OrcaStudio logo: an orca leaping over a blue wave" width="765" height="654"><div><b>OrcaStudio</b><p>3D files, prints and custom design<br>Austin, Texas</p><p id="foot"></p></div></footer>
+<footer class="pad"><img src="logo-color.webp" alt="OrcaStudio logo: an orca leaping over a blue wave" width="765" height="654"><div><b>OrcaStudio</b><p>3D files, prints and custom design<br>Austin, Texas</p><p id="foot"></p><p><a class="more" href="https://www.patreon.com/c/Orca3DPrint" target="_blank" rel="noopener">OrcaStudio on Patreon</a></p></div></footer>
 
 <script>
 {
